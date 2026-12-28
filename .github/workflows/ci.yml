@@ -60,3 +60,7 @@ jobs:
         run: docker compose config
       - name: Build images
         run: docker compose build
+      - name: Verify no secret files in built images
+        run: |
+          docker run --rm coursehub-demo-backend sh -c 'test ! -f /app/backend/.env && test ! -f /app/backend/.env.docker'
+          docker run --rm coursehub-demo-frontend sh -c 'test ! -f /usr/share/nginx/html/.env.local'
