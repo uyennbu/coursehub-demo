@@ -34,6 +34,6 @@ LIMIT 10;
   - Cách xử lý & xác minh: Lấy IP Windows host qua `ip route show default` và cập nhật `DB_HOST` trong `backend/.env.docker` (file local, không commit).
 
 ## Pull Request / CI
-- PR: 
-- Reviewer: 
-- CI run: 
+- PR: https://github.com/uyennbu/coursehub-demo/pull/9
+- Reviewer: không có
+- CI run: Lỗi Run pytest backend/tests -q no modules named backend do khi chạy pytest backend/tests -q trực tiếp, thư mục gốc không nằm trong sys.path; thiếu các biến môi trường trong CI. Sau khi sửa các lỗi này thì CI đã pass và không lỗi nữa.
