@@ -23,7 +23,13 @@ jobs:
       - name: Compile backend
         run: python -m compileall backend
       - name: Test backend contract
-        run: pytest backend/tests -q
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: "5432"
+          DB_NAME: coursehub
+          DB_USER: coursehub_user
+          DB_PASSWORD: ci_placeholder_password
+        run: python -m pytest backend/tests -q
 
   frontend:
     runs-on: ubuntu-latest
